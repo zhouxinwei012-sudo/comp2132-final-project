@@ -1,0 +1,338 @@
+
+$bg-page:      #f0f9ff;
+$bg-card:      #ffffff;
+$bg-panel:     #e0f2fe;
+$bg-input:     #f8fafc;
+$accent:       #2563eb;
+$accent-hover: #1d4ed8;
+$success:      #16a34a;
+$success-hover:#15803d;
+$text-primary: #1e293b;
+$text-muted:   #64748b;
+$border-color: #bae6fd;
+$letter-bg:    #dbeafe;
+$letter-used:  #e2e8f0;
+
+
+@mixin flex-row-center {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+
+@mixin card-style {
+  background-color: $bg-panel;
+  border-radius: 10px;
+  border: 1px solid $border-color;
+}
+
+
+@mixin disabled-state {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.6); opacity: 0; }
+  70%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  background-color: $bg-page;
+  color: $text-primary;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+}
+
+
+.page-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+
+.hero {
+  text-align: center;
+  animation: fadeIn 0.6s ease both;
+
+  h1 {
+    font-size: 2.6rem;
+    color: $accent;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  p {
+    color: $text-muted;
+    margin-top: 6px;
+    font-size: 1rem;
+  }
+}
+
+
+.game-card {
+  background-color: $bg-card;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(37, 99, 235, 0.08);
+  border: 1px solid $border-color;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  overflow: hidden;
+  animation: fadeIn 0.7s ease 0.1s both;
+}
+
+
+.image-section {
+  @include flex-row-center;
+  background-color: $bg-panel;
+  padding: 32px 24px;
+  border-right: 1px solid $border-color;
+
+  #hangmanImage {
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    transition: opacity 0.3s ease;
+  }
+}
+
+
+.game-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding: 32px 28px;
+}
+
+
+.info-panel {
+  @include card-style;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  p {
+    font-size: 0.92rem;
+    color: $text-muted;
+
+    strong {
+      color: $text-primary;
+    }
+  }
+}
+
+
+.word-display {
+  @include flex-row-center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.letter-box {
+  @include flex-row-center;
+  width: 44px;
+  height: 54px;
+  border-bottom: 3px solid $accent;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: $text-primary;
+  text-transform: uppercase;
+
+  &.reveal {
+    animation: popIn 0.35s ease both;
+    color: $accent;
+  }
+}
+
+
+.input-row {
+  @include flex-row-center;
+  gap: 10px;
+
+  label {
+    color: $text-muted;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  input[type="text"] {
+    width: 52px;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+    background-color: $bg-input;
+    color: $text-primary;
+    border: 2px solid $border-color;
+    border-radius: 8px;
+    text-transform: uppercase;
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      border-color: $accent;
+    }
+  }
+
+  #guessBtn {
+    background-color: $accent;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover:not(:disabled) {
+      background-color: $accent-hover;
+      transform: translateY(-2px);
+    }
+
+    &:disabled {
+      @include disabled-state;
+    }
+  }
+}
+
+
+.alphabet-panel {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+}
+
+.letter-btn {
+  background-color: $letter-bg;
+  color: $text-primary;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 8px 0;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: #bfdbfe;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    @include disabled-state;
+  }
+
+  &.used {
+    background-color: $letter-used;
+    color: $text-muted;
+  }
+}
+
+
+.message-box {
+  @include card-style;
+  padding: 12px 16px;
+  border-left: 5px solid $accent;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: $text-primary;
+  animation: fadeIn 0.4s ease both;
+}
+
+
+.play-again-btn {
+  background-color: $success;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 12px 24px;
+  font-size: 1rem;
+  align-self: flex-start;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $success-hover;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    @include disabled-state;
+  }
+}
+
+
+@media (max-width: 900px) {
+  .game-card {
+    grid-template-columns: 1fr;
+  }
+
+  .image-section {
+    border-right: none;
+    border-bottom: 1px solid $border-color;
+    padding: 24px;
+
+    #hangmanImage {
+      max-width: 160px;
+    }
+  }
+
+  .alphabet-panel {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .alphabet-panel {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .letter-box {
+    width: 36px;
+    height: 46px;
+    font-size: 1.2rem;
+  }
+
+  .game-section {
+    padding: 20px 16px;
+  }
+}

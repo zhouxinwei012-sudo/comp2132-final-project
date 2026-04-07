@@ -1,0 +1,34 @@
+[
+  {
+    "word": "javascript",
+    "hint": "A programming language used to make web pages interactive."
+  },
+  {
+    "word": "browser",
+    "hint": "Software used to visit websites."
+  },
+  {
+    "word": "cascade",
+    "hint": "CSS stands for _____ Style Sheets."
+  },
+  {
+    "word": "object",
+    "hint": "A JavaScript structure that stores data as properties."
+  },
+  {
+    "word": "fetch",
+    "hint": "A JavaScript method used to load JSON over HTTP."
+  },
+  {
+    "word": "github",
+    "hint": "A platform used to host public code repositories."
+  },
+  {
+    "word": "function",
+    "hint": "A reusable block of JavaScript code."
+  },
+  {
+    "word": "element",
+    "hint": "A single HTML node on a page."
+  }
+]

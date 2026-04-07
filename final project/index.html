@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COMP2132 Project - Hangman</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="hero">
+      <h1>Hangman Game</h1>
+      <p>Guess the hidden word one letter at a time.</p>
+    </header>
+
+    <main class="game-card">
+      <div class="image-section">
+        <img id="hangmanImage" src="images/hangman0.png" alt="Hangman game status image">
+      </div>
+
+      <div class="game-section">
+        <div class="info-panel">
+          <p><strong>Hint:</strong> <span id="hintText">Loading...</span></p>
+          <p><strong>Wrong Guesses:</strong> <span id="wrongCount">0</span> / 6</p>
+          <p><strong>Guessed Letters:</strong> <span id="guessedLetters">None</span></p>
+        </div>
+
+        <div id="wordDisplay" class="word-display"></div>
+
+        <div class="input-row">
+          <label for="letterInput">Enter a letter:</label>
+          <input type="text" id="letterInput" maxlength="1" autocomplete="off">
+          <button id="guessBtn">Guess</button>
+        </div>
+
+        <div class="alphabet-panel" id="alphabetPanel"></div>
+
+        <div id="messageBox" class="message-box">Start guessing!</div>
+
+        <button id="playAgainBtn" class="play-again-btn" disabled>Play Again</button>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
